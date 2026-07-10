@@ -13,14 +13,13 @@ int XyzzyGetKeys(void);
 
 int main(int argc, char **argv)
 {
+    __exception_setreload(10);
     if(!Haxx_GetBusAccess()) { 
 		printf("\nFailed to get bus access!");
 		printf("\nPress any button to exit.");
 		WaitForButtonPress(NULL, NULL);
 		Reboot();
 	}
-
-    __exception_setreload(10);
 
     int ret = 0;
 
