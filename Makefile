@@ -25,7 +25,7 @@ INCLUDES	:=
 # options for code generation
 #---------------------------------------------------------------------------------
 
-CFLAGS	= -g -Wall -Werror -O2 $(MACHDEP) $(INCLUDE)
+CFLAGS	= -g -Werror -Wall -O2 $(MACHDEP) $(INCLUDE)
 CXXFLAGS	=	$(CFLAGS)
 
 LDFLAGS =	-g $(MACHDEP) -Wl,-Map,$(notdir $@).map

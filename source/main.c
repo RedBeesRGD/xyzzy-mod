@@ -3,6 +3,7 @@
 #include <gccore.h>
 
 #include "tools.h"
+#include "libhaxx.h"
 
 bool g_isvWii = false;
 
@@ -12,6 +13,13 @@ int XyzzyGetKeys(void);
 
 int main(int argc, char **argv)
 {
+    if(!Haxx_GetBusAccess()) { 
+		printf("\nFailed to get bus access!");
+		printf("\nPress any button to exit.");
+		WaitForButtonPress(NULL, NULL);
+		Reboot();
+	}
+
     __exception_setreload(10);
 
     int ret = 0;
@@ -26,18 +34,8 @@ int main(int argc, char **argv)
     /* HW_AHBPROT check */
     if (AHBPROT_DISABLED)
     {
-        /* Disable memory protection */
-        DisableMemoryProtection();
-
-        /* Patch ISFS access permissions */
-        if (PatchNandFsPermissions())
-        {
-            /* Get keys */
-            ret = XyzzyGetKeys();
-            if (ret != -2) printf("\nPress any button to exit.");
-        } else {
-            printf("Failed to patch ISFS access permissions! Press any button to exit.");
-        }
+         ret = XyzzyGetKeys();
+         if (ret != -2) printf("\nPress any button to exit."); 
     } else {
         /* HW_AHBPROT flag is enabled */
         printf("The HW_AHBPROT hardware register is not disabled.\n");
